@@ -2,6 +2,7 @@ import { motion } from 'motion/react';
 import { useState } from 'react';
 import { Search, X, TrendingUp } from 'lucide-react';
 import { ProductCard } from '../components/ProductCard';
+import { featuredProductImages, productImages } from '../config/images';
 
 export function SearchPage() {
   const [searchQuery, setSearchQuery] = useState('');
@@ -21,7 +22,7 @@ export function SearchPage() {
       name: 'Premium Baby Stroller - Luxury Edition',
       price: 245000,
       originalPrice: 320000,
-      image: 'https://images.unsplash.com/photo-1609900179719-3cce93036645?w=500',
+      image: featuredProductImages[0],
       rating: 5,
       reviewCount: 124,
       badge: 'Bestseller',
@@ -32,7 +33,7 @@ export function SearchPage() {
       name: 'Wooden Educational Toy Set',
       price: 89500,
       originalPrice: 125000,
-      image: 'https://images.unsplash.com/photo-1758687126192-98f54f4b747f?w=500',
+      image: featuredProductImages[1],
       rating: 5,
       reviewCount: 89,
       badge: 'New',
@@ -42,7 +43,7 @@ export function SearchPage() {
       id: '3',
       name: 'Designer Baby Clothing Collection',
       price: 67900,
-      image: 'https://images.unsplash.com/photo-1739047596014-d921ce553f1c?w=500',
+      image: featuredProductImages[2],
       rating: 5,
       reviewCount: 156,
       inStock: true,
@@ -51,7 +52,7 @@ export function SearchPage() {
       id: '4',
       name: 'Premium Baby Accessories Bundle',
       price: 124500,
-      image: 'https://images.unsplash.com/photo-1685358332341-f1e6d357dfa7?w=500',
+      image: featuredProductImages[3],
       rating: 4,
       reviewCount: 67,
       inStock: true,

@@ -92,7 +92,7 @@ function AppContent() {
   const showHeaderFooter = !['login', 'register', 'admin'].includes(currentPage);
 
   return (
-    <div className="min-h-screen flex flex-col bg-white">
+    <div className="min-h-screen flex flex-col" style={{ backgroundColor: 'var(--color-bg)', color: 'var(--color-text)' }}>
       <Toaster position="top-right" richColors closeButton />
       <FlyingProductAnimation />
       {showHeaderFooter && <Header cartCount={cartCount} />}

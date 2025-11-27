@@ -105,7 +105,7 @@ export function AdminDashboardPage() {
     {
       id: 1,
       name: 'Premium Baby Stroller',
-      image: 'https://images.unsplash.com/photo-1609900179719-3cce93036645?w=100',
+      image: '/images/products/stroller-1.jpg',
       sales: 145,
       revenue: 35525000,
       stock: 23,
@@ -113,7 +113,7 @@ export function AdminDashboardPage() {
     {
       id: 2,
       name: 'Wooden Toy Set',
-      image: 'https://images.unsplash.com/photo-1758687126192-98f54f4b747f?w=100',
+      image: '/images/products/toys-1.jpg',
       sales: 234,
       revenue: 20943000,
       stock: 67,
@@ -121,7 +121,7 @@ export function AdminDashboardPage() {
     {
       id: 3,
       name: 'Baby Clothing',
-      image: 'https://images.unsplash.com/photo-1739047596014-d921ce553f1c?w=100',
+      image: '/images/products/clothing-1.jpg',
       sales: 189,
       revenue: 12832100,
       stock: 156,
@@ -149,18 +149,18 @@ export function AdminDashboardPage() {
       case 'Pending':
         return 'bg-yellow-100 text-yellow-700';
       default:
-        return 'bg-gray-100 text-gray-700';
+        return '';
     }
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen" style={{ backgroundColor: 'var(--background-secondary)' }}>
       <div className="flex">
         {/* Sidebar */}
         <motion.aside
           initial={{ x: -300 }}
           animate={{ x: 0 }}
-          className="w-72 bg-black text-white min-h-screen fixed left-0 top-0 z-40"
+          className="hidden lg:block w-72 bg-black text-white min-h-screen fixed left-0 top-0 z-40"
         >
           {/* Logo */}
           <div className="p-6 border-b border-gray-800">
@@ -198,13 +198,13 @@ export function AdminDashboardPage() {
         </motion.aside>
 
         {/* Main Content */}
-        <main className="flex-1 ml-72">
+        <main className="flex-1 lg:ml-72">
           {/* Top Bar */}
-          <div className="bg-white border-b sticky top-0 z-30">
+          <div className="border-b sticky top-0 z-30" style={{ backgroundColor: 'var(--header-bg)', borderColor: 'var(--border-color)' }}>
             <div className="px-8 py-4 flex items-center justify-between">
               <div>
                 <h1 className="text-2xl">Welcome back, Admin</h1>
-                <p className="text-sm text-gray-600">Here's what's happening with your store today</p>
+                <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>Here's what's happening with your store today</p>
               </div>
               <div className="flex items-center gap-4">
                 <button className="px-6 py-2 angel-gold-gradient text-white rounded-xl hover:opacity-90 transition-opacity flex items-center gap-2">
@@ -229,19 +229,24 @@ export function AdminDashboardPage() {
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: index * 0.1 }}
-                    className="bg-white rounded-2xl p-6 angel-card-shadow hover:angel-card-shadow-hover transition-shadow"
+                    className="rounded-2xl p-6 angel-card-shadow hover:angel-card-shadow-hover transition-shadow"
+                    style={{ backgroundColor: 'var(--card-bg)' }}
+                    replace_all
+True
                   >
                     <div className="flex items-start justify-between mb-4">
                       <div className={`w-12 h-12 rounded-xl ${stat.color} bg-opacity-10 flex items-center justify-center`}>
                         <stat.icon className={`w-6 h-6 ${stat.color.replace('bg-', 'text-')}`} />
                       </div>
                       <span className={`text-sm px-2 py-1 rounded-full ${
-                        stat.positive ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'
+                        stat.positive 
+                          ? 'bg-green-100 text-green-700' 
+                          : 'bg-red-100 text-red-700'
                       }`}>
                         {stat.change}
                       </span>
                     </div>
-                    <h3 className="text-gray-600 text-sm mb-1">{stat.label}</h3>
+                    <h3 className="text-sm mb-1" style={{ color: 'var(--text-secondary)' }}>{stat.label}</h3>
                     <p className="text-2xl">{stat.value}</p>
                   </motion.div>
                 ))}
@@ -250,7 +255,7 @@ export function AdminDashboardPage() {
               <div className="grid lg:grid-cols-3 gap-8">
                 {/* Recent Orders */}
                 <div className="lg:col-span-2">
-                  <div className="bg-white rounded-2xl p-6 angel-card-shadow">
+                  <div className="rounded-2xl p-6 angel-card-shadow" style={{ backgroundColor: 'var(--card-bg)' }}>
                     <div className="flex items-center justify-between mb-6">
                       <h3>Recent Orders</h3>
                       <button className="text-[#D4AF37] text-sm hover:underline flex items-center gap-1">
@@ -263,13 +268,13 @@ export function AdminDashboardPage() {
                       <table className="w-full">
                         <thead>
                           <tr className="border-b">
-                            <th className="text-left py-3 text-sm text-gray-600">Order ID</th>
-                            <th className="text-left py-3 text-sm text-gray-600">Customer</th>
-                            <th className="text-left py-3 text-sm text-gray-600">Products</th>
-                            <th className="text-left py-3 text-sm text-gray-600">Total</th>
-                            <th className="text-left py-3 text-sm text-gray-600">Status</th>
-                            <th className="text-left py-3 text-sm text-gray-600">Date</th>
-                            <th className="text-left py-3 text-sm text-gray-600">Action</th>
+                            <th className="text-left py-3 text-sm" style={{ color: 'var(--text-secondary)' }}>Order ID</th>
+                            <th className="text-left py-3 text-sm" style={{ color: 'var(--text-secondary)' }}>Customer</th>
+                            <th className="text-left py-3 text-sm" style={{ color: 'var(--text-secondary)' }}>Products</th>
+                            <th className="text-left py-3 text-sm" style={{ color: 'var(--text-secondary)' }}>Total</th>
+                            <th className="text-left py-3 text-sm" style={{ color: 'var(--text-secondary)' }}>Status</th>
+                            <th className="text-left py-3 text-sm" style={{ color: 'var(--text-secondary)' }}>Date</th>
+                            <th className="text-left py-3 text-sm" style={{ color: 'var(--text-secondary)' }}>Action</th>
                           </tr>
                         </thead>
                         <tbody>
@@ -286,7 +291,7 @@ export function AdminDashboardPage() {
                                   {order.status}
                                 </span>
                               </td>
-                              <td className="py-4 text-sm text-gray-600">{order.date}</td>
+                              <td className="py-4 text-sm" style={{ color: 'var(--text-secondary)' }}>{order.date}</td>
                               <td className="py-4">
                                 <button className="text-[#D4AF37] hover:underline text-sm flex items-center gap-1">
                                   <Eye className="w-4 h-4" />
@@ -303,7 +308,7 @@ export function AdminDashboardPage() {
 
                 {/* Top Products */}
                 <div>
-                  <div className="bg-white rounded-2xl p-6 angel-card-shadow">
+                  <div className="rounded-2xl p-6 angel-card-shadow" style={{ backgroundColor: 'var(--card-bg)' }}>
                     <div className="flex items-center gap-2 mb-6">
                       <TrendingUp className="w-5 h-5 text-[#D4AF37]" />
                       <h3>Top Products</h3>
@@ -324,13 +329,13 @@ export function AdminDashboardPage() {
                           </div>
                           <div className="flex-1">
                             <h5 className="text-sm mb-1 line-clamp-1">{product.name}</h5>
-                            <p className="text-xs text-gray-600">{product.sales} sales</p>
+                            <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>{product.sales} sales</p>
                             <p className="text-xs text-[#D4AF37] mt-1">
                               IQD {product.revenue.toLocaleString()}
                             </p>
                           </div>
                           <div className="text-right">
-                            <p className="text-xs text-gray-600">Stock</p>
+                            <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>Stock</p>
                             <p className="text-sm">{product.stock}</p>
                           </div>
                         </div>
@@ -356,7 +361,8 @@ export function AdminDashboardPage() {
                     key={index}
                     whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}
-                    className="bg-white rounded-2xl p-6 angel-card-shadow hover:angel-card-shadow-hover transition-all flex items-center gap-4"
+                    className="rounded-2xl p-6 angel-card-shadow hover:angel-card-shadow-hover transition-all flex items-center gap-4"
+                    style={{ backgroundColor: 'var(--card-bg)' }}
                   >
                     <div className={`w-12 h-12 rounded-xl bg-${action.color}-500 bg-opacity-10 flex items-center justify-center`}>
                       <action.icon className={`w-6 h-6 text-${action.color}-500`} />
@@ -371,7 +377,7 @@ export function AdminDashboardPage() {
           {/* Orders Tab */}
           {activeTab === 'orders' && (
             <div className="p-8">
-              <div className="bg-white rounded-2xl p-6 angel-card-shadow">
+              <div className="rounded-2xl p-6 angel-card-shadow" style={{ backgroundColor: 'var(--card-bg)' }}>
                 <div className="flex items-center justify-between mb-6">
                   <h2>All Orders</h2>
                   <div className="flex items-center gap-4">
@@ -390,7 +396,7 @@ export function AdminDashboardPage() {
                   </div>
                 </div>
 
-                <p className="text-gray-600 mb-4">
+                <p className="mb-4" style={{ color: 'var(--text-secondary)' }}>
                   All orders management will be displayed here with advanced filtering and search capabilities.
                 </p>
               </div>
@@ -400,14 +406,14 @@ export function AdminDashboardPage() {
           {/* Other Tabs Placeholder */}
           {!['dashboard', 'orders'].includes(activeTab) && (
             <div className="p-8">
-              <div className="bg-white rounded-2xl p-12 angel-card-shadow text-center">
+              <div className="rounded-2xl p-12 angel-card-shadow text-center" style={{ backgroundColor: 'var(--card-bg)' }}>
                 <div className="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
                   <Package className="w-10 h-10 text-gray-400" />
                 </div>
                 <h3 className="mb-2">
                   {menuItems.find(item => item.id === activeTab)?.label} Section
                 </h3>
-                <p className="text-gray-600">
+                <p style={{ color: 'var(--text-secondary)' }}>
                   This section is under development. Full functionality will be available soon.
                 </p>
               </div>

@@ -18,6 +18,7 @@ import { ImageWithFallback } from '../components/figma/ImageWithFallback';
 import { useCart } from '../hooks/useCart';
 import { toast } from 'sonner';
 import { triggerFlyToCart } from '../components/FlyingProductAnimation';
+import { productImages } from '../config/images';
 
 export function ProductDetailsPage() {
   const [selectedImage, setSelectedImage] = useState(0);
@@ -33,23 +34,24 @@ export function ProductDetailsPage() {
     name: 'Angel Premium Baby Crib - Safe And Comfortable Haven For Your Baby',
     price: 245000,
     originalPrice: 320000,
-    image: 'https://images.unsplash.com/photo-1560306580-9e204fe45f3e?w=800',
+    image: productImages.crib1,
   };
 
   const images = [
-    'https://images.unsplash.com/photo-1560306580-9e204fe45f3e?w=800',
-    'https://images.unsplash.com/photo-1631541910119-2a6e3049d1b4?w=800',
-    'https://images.unsplash.com/photo-1605125207352-e8512d068ed7?w=800',
-    'https://images.unsplash.com/photo-1685358332341-f1e6d357dfa7?w=800',
+    productImages.crib1,
+    productImages.crib2,
+    productImages.crib3,
+    productImages.care1,
   ];
 
   const relatedProducts = [
     {
       id: '1',
       name: 'Premium Baby Stroller',
+      image: productImages.stroller1,
       price: 245000,
       originalPrice: 320000,
-      image: 'https://images.unsplash.com/photo-1648691176294-5f92f05654af?w=500',
+      image: productImages.stroller1,
       rating: 5,
       reviewCount: 124,
       inStock: true,
@@ -58,7 +60,7 @@ export function ProductDetailsPage() {
       id: '2',
       name: 'Baby Walker & Activity Toy',
       price: 89500,
-      image: 'https://images.unsplash.com/photo-1586720716768-94bc6494c2a9?w=500',
+      image: productImages.walker1,
       rating: 5,
       reviewCount: 89,
       inStock: true,
@@ -67,7 +69,7 @@ export function ProductDetailsPage() {
       id: '3',
       name: 'Baby Clothing',
       price: 67900,
-      image: 'https://images.unsplash.com/photo-1739047596014-d921ce553f1c?w=500',
+      image: productImages.clothing1,
       rating: 4,
       reviewCount: 156,
       inStock: true,
@@ -76,7 +78,7 @@ export function ProductDetailsPage() {
       id: '4',
       name: 'Baby Accessories',
       price: 124500,
-      image: 'https://images.unsplash.com/photo-1685358332341-f1e6d357dfa7?w=500',
+      image: productImages.accessories1,
       rating: 5,
       reviewCount: 67,
       inStock: true,
@@ -194,9 +196,9 @@ export function ProductDetailsPage() {
 
   return (
     <div className="min-h-screen bg-white">
-      <div className="max-w-7xl mx-auto px-4 py-8">
+      <div className="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 py-4 sm:py-6 md:py-8">
         {/* Breadcrumb */}
-        <div className="flex items-center gap-2 text-sm text-gray-600 mb-8">
+        <div className="flex items-center gap-1 sm:gap-2 text-xs sm:text-sm text-gray-600 mb-4 sm:mb-6 md:mb-8 flex-wrap">
           <a href="#/" className="hover:text-[#D4AF37]">Home</a>
           <span>/</span>
           <a href="#/shop" className="hover:text-[#D4AF37]">Shop</a>
@@ -207,7 +209,7 @@ export function ProductDetailsPage() {
         </div>
 
         {/* Product Details - Two Column Layout */}
-        <div className="grid lg:grid-cols-2 gap-12 mb-12">
+        <div className="grid lg:grid-cols-2 gap-6 sm:gap-8 md:gap-10 lg:gap-12 mb-8 sm:mb-10 md:mb-12">
           {/* Left - Images */}
           <motion.div
             initial={{ opacity: 0, x: -20 }}
@@ -226,7 +228,7 @@ export function ProductDetailsPage() {
             </div>
 
             {/* Thumbnails */}
-            <div className="grid grid-cols-4 gap-4">
+            <div className="grid grid-cols-4 gap-2 sm:gap-3 md:gap-4">
               {images.map((image, index) => (
                 <button
                   key={index}
@@ -279,7 +281,7 @@ export function ProductDetailsPage() {
               <h3 className="mb-4 text-blue-900 uppercase tracking-wider">Basic Product Parameters</h3>
               <ul className="space-y-3">
                 {productParameters.map((param, index) => (
-                  <li key={index} className="flex items-start gap-3 text-gray-700">
+                  <li key={index} className="flex items-start gap-3" style={{ color: 'var(--text-secondary)' }}>
                     <Check className="w-5 h-5 text-[#D4AF37] flex-shrink-0 mt-0.5" />
                     <span>{param}</span>
                   </li>
@@ -425,7 +427,7 @@ export function ProductDetailsPage() {
             <h4 className="mb-4 text-blue-900 uppercase tracking-wider">
               Kidilo Crib: A Safe and Comfortable Haven for Your Baby
             </h4>
-            <p className="text-gray-700 leading-relaxed mb-6">
+            <p className="leading-relaxed mb-6" style={{ color: 'var(--text-secondary)' }}>
               Discover the perfect blend of safety, comfort, and style with our Premium Luxury Baby Stroller. Designed with meticulous attention to detail, this stroller offers an unparalleled experience for both babies and parents. The advanced suspension system ensures smooth rides across all terrains, while the premium materials provide lasting durability and comfort.
             </p>
             <p className="text-gray-700 leading-relaxed">

@@ -20,7 +20,11 @@ export function MobileBottomBar({ cartCount = 0 }: MobileBottomBarProps) {
     <motion.div
       initial={{ y: 100 }}
       animate={{ y: 0 }}
-      className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 z-50 md:hidden angel-card-shadow"
+      className="fixed bottom-0 left-0 right-0 z-50 md:hidden angel-card-shadow border-t"
+      style={{ 
+        backgroundColor: 'var(--card-bg)',
+        borderColor: 'var(--border-color)'
+      }}
     >
       <div className="grid grid-cols-5 gap-1 px-2 py-2">
         {navItems.map((item) => {
@@ -30,8 +34,9 @@ export function MobileBottomBar({ cartCount = 0 }: MobileBottomBarProps) {
               key={item.label}
               href={item.href}
               className={`flex flex-col items-center justify-center py-2 px-1 rounded-xl transition-all ${
-                isActive ? 'bg-[#D4AF37]/10 text-[#D4AF37]' : 'text-gray-600'
+                isActive ? 'bg-[#D4AF37]/10 text-[#D4AF37]' : ''
               }`}
+              style={!isActive ? { color: 'var(--text-secondary)' } : {}}
               {...(item.label === 'Cart' ? { 'data-cart-icon': true } : {})}
             >
               <div className="relative">
@@ -42,7 +47,7 @@ export function MobileBottomBar({ cartCount = 0 }: MobileBottomBarProps) {
                   </span>
                 )}
               </div>
-              <span className="text-xs mt-1">{item.label}</span>
+              <span className="text-xs mt-1" style={!isActive ? { color: 'var(--text-secondary)' } : {}}>{item.label}</span>
             </a>
           );
         })}

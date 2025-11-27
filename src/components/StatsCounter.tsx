@@ -58,7 +58,7 @@ function AnimatedCounter({ stat, delay = 0 }: CounterProps) {
         <div className="absolute inset-0 bg-[#D4AF37]/20 blur-3xl scale-150 group-hover:bg-[#D4AF37]/30 transition-all duration-700"></div>
         
         {/* Number */}
-        <h2 className="relative text-6xl md:text-7xl lg:text-8xl bg-gradient-to-br from-[#D4AF37] via-[#F4D03F] to-[#D4AF37] bg-clip-text text-transparent drop-shadow-[0_2px_20px_rgba(212,175,55,0.3)]">
+        <h2 className="relative text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl bg-gradient-to-br from-[#D4AF37] via-[#F4D03F] to-[#D4AF37] bg-clip-text text-transparent drop-shadow-[0_2px_20px_rgba(212,175,55,0.3)]">
           {stat.prefix}
           {displayValue}
           {stat.suffix}
@@ -69,7 +69,7 @@ function AnimatedCounter({ stat, delay = 0 }: CounterProps) {
         initial={{ opacity: 0 }}
         animate={isInView ? { opacity: 1 } : { opacity: 0 }}
         transition={{ duration: 0.6, delay: (delay / 1000) + 0.3 }}
-        className="mt-4 text-lg md:text-xl text-gray-600"
+        className="mt-3 sm:mt-4 text-base sm:text-lg md:text-xl text-gray-600"
       >
         {stat.label}
       </motion.p>
@@ -94,7 +94,7 @@ export function StatsCounter() {
   ];
 
   return (
-    <section className="relative py-24 md:py-32 lg:py-40 overflow-hidden bg-gradient-to-br from-gray-50 via-white to-amber-50/20">
+    <section className="relative py-12 sm:py-16 md:py-24 lg:py-32 xl:py-40 overflow-hidden bg-gradient-to-br from-gray-50 via-white to-amber-50/20">
       {/* Background decorative elements */}
       <div className="absolute inset-0 opacity-[0.03] pointer-events-none">
         <div className="absolute inset-0" style={{
@@ -107,29 +107,29 @@ export function StatsCounter() {
       <div className="absolute top-20 left-10 w-96 h-96 bg-[#D4AF37]/10 rounded-full blur-3xl animate-pulse"></div>
       <div className="absolute bottom-20 right-10 w-96 h-96 bg-amber-300/10 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1s' }}></div>
       
-      <div className="relative max-w-[1600px] mx-auto px-6">
+      <div className="relative max-w-[1600px] mx-auto px-3 sm:px-4 md:px-6 w-full">
         {/* Section header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-20"
+          className="text-center mb-12 sm:mb-16 md:mb-20"
         >
           <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-gradient-to-r from-[#D4AF37]/10 to-[#D4AF37]/5 rounded-full mb-6">
             <div className="w-2 h-2 bg-[#D4AF37] rounded-full animate-pulse"></div>
             <span className="text-sm text-[#D4AF37]">Our Achievements</span>
           </div>
-          <h2 className="text-4xl md:text-5xl lg:text-6xl mb-4">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl mb-3 sm:mb-4">
             Trusted by <span className="text-[#D4AF37]">Thousands</span>
           </h2>
-          <p className="text-xl text-gray-500 max-w-2xl mx-auto">
+          <p className="text-base sm:text-lg md:text-xl text-gray-500 max-w-2xl mx-auto">
             Join our growing family of satisfied customers across Iraq
           </p>
         </motion.div>
 
         {/* Stats grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-16">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 md:gap-12 lg:gap-16">
           {stats.map((stat, index) => (
             <AnimatedCounter 
               key={index} 

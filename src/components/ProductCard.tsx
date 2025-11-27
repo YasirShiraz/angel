@@ -84,7 +84,17 @@ export function ProductCard({
     <motion.div
       whileHover={{ y: -12 }}
       onClick={handleCardClick}
-      className="group relative bg-white rounded-2xl overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.06)] hover:shadow-[0_12px_50px_rgba(212,175,55,0.2)] border border-gray-100/50 transition-all duration-500 cursor-pointer"
+      className="group relative rounded-2xl overflow-hidden angel-card-shadow transition-all duration-500 cursor-pointer border"
+      style={{
+        backgroundColor: 'var(--color-card-bg)',
+        borderColor: 'var(--color-card-border)'
+      }}
+      onMouseEnter={(e) => {
+        e.currentTarget.style.boxShadow = '0 12px 50px color-mix(in srgb, var(--color-primary) 20%, transparent)';
+      }}
+      onMouseLeave={(e) => {
+        e.currentTarget.style.boxShadow = '';
+      }}
     >
       {/* Image Container */}
       <div ref={imageRef} className="relative aspect-square overflow-hidden bg-gradient-to-br from-gray-50 to-gray-100">
@@ -100,7 +110,7 @@ export function ProductCard({
             <motion.span
               initial={{ scale: 0, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              className="px-3 py-1.5 bg-gradient-to-r from-[#D4AF37] to-[#B8941F] text-white text-xs rounded-full shadow-lg backdrop-blur-sm"
+              className="px-3 py-1.5 angel-gold-gradient text-white text-xs rounded-full shadow-lg backdrop-blur-sm"
             >
               {badge}
             </motion.span>
@@ -135,11 +145,27 @@ export function ProductCard({
             animate={{ x: 0, opacity: 1 }}
             transition={{ delay: 0.1 }}
             onClick={handleWishlistClick}
-            className={`w-11 h-11 rounded-xl flex items-center justify-center backdrop-blur-xl shadow-lg transition-all duration-300 ${
-              isWishlisted 
-                ? 'bg-gradient-to-br from-red-500 to-red-600 text-white' 
-                : 'bg-white/95 text-gray-700 hover:bg-gradient-to-br hover:from-[#D4AF37] hover:to-[#B8941F] hover:text-white'
-            }`}
+            className="w-11 h-11 rounded-xl flex items-center justify-center backdrop-blur-xl shadow-lg transition-all duration-300"
+            style={isWishlisted ? {
+              background: 'linear-gradient(to bottom right, var(--color-error), color-mix(in srgb, var(--color-error) 90%, transparent))',
+              color: 'var(--color-text-inverse)'
+            } : {
+              backgroundColor: 'color-mix(in srgb, var(--color-card-bg) 95%, transparent)',
+              color: 'var(--color-text-secondary)'
+            }}
+            onMouseEnter={(e) => {
+              if (!isWishlisted) {
+                e.currentTarget.style.background = 'linear-gradient(to bottom right, var(--color-primary), var(--color-primary-dark))';
+                e.currentTarget.style.color = 'var(--color-text-inverse)';
+              }
+            }}
+            onMouseLeave={(e) => {
+              if (!isWishlisted) {
+                e.currentTarget.style.backgroundColor = 'color-mix(in srgb, var(--color-card-bg) 95%, transparent)';
+                e.currentTarget.style.color = 'var(--color-text-secondary)';
+                e.currentTarget.style.background = '';
+              }
+            }}
           >
             <Heart className={`w-5 h-5 ${isWishlisted ? 'fill-current' : ''}`} />
           </motion.button>
@@ -151,7 +177,20 @@ export function ProductCard({
             animate={{ x: 0, opacity: 1 }}
             transition={{ delay: 0.15 }}
             onClick={handleQuickView}
-            className="w-11 h-11 bg-white/95 backdrop-blur-xl shadow-lg rounded-xl flex items-center justify-center hover:bg-gradient-to-br hover:from-[#D4AF37] hover:to-[#B8941F] hover:text-white text-gray-700 transition-all duration-300"
+            className="w-11 h-11 backdrop-blur-xl shadow-lg rounded-xl flex items-center justify-center transition-all duration-300"
+            style={{
+              backgroundColor: 'color-mix(in srgb, var(--color-card-bg) 95%, transparent)',
+              color: 'var(--color-text-secondary)'
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.background = 'linear-gradient(to bottom right, var(--color-primary), var(--color-primary-dark))';
+              e.currentTarget.style.color = 'var(--color-text-inverse)';
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.backgroundColor = 'color-mix(in srgb, var(--color-card-bg) 95%, transparent)';
+              e.currentTarget.style.color = 'var(--color-text-secondary)';
+              e.currentTarget.style.background = '';
+            }}
           >
             <Eye className="w-5 h-5" />
           </motion.button>
@@ -163,7 +202,11 @@ export function ProductCard({
           whileHover={{ y: 0, opacity: 1, scale: 1.02 }}
           whileTap={{ scale: 0.98 }}
           onClick={handleAddToCart}
-          className="absolute bottom-4 left-4 right-4 bg-gradient-to-r from-[#D4AF37] to-[#B8941F] text-white py-3.5 rounded-xl flex items-center justify-center gap-2 opacity-0 group-hover:opacity-100 transition-all duration-500 shadow-[0_8px_30px_rgba(212,175,55,0.4)] backdrop-blur-sm"
+          className="absolute bottom-4 left-4 right-4 angel-gold-gradient text-white py-3.5 rounded-xl flex items-center justify-center gap-2 opacity-0 group-hover:opacity-100 transition-all duration-500 backdrop-blur-sm"
+          style={{ 
+            boxShadow: '0 8px 30px color-mix(in srgb, var(--color-primary) 40%, transparent)',
+            color: 'var(--color-text-inverse)'
+          }}
           disabled={!inStock}
         >
           <ShoppingCart className="w-5 h-5" />
@@ -179,27 +222,34 @@ export function ProductCard({
             {[...Array(5)].map((_, i) => (
               <Star
                 key={i}
-                className={`w-4 h-4 transition-colors duration-300 ${
-                  i < rating ? 'fill-[#D4AF37] text-[#D4AF37]' : 'text-gray-300'
-                }`}
+                className="w-4 h-4 transition-colors duration-300"
+                style={{
+                  color: i < rating ? 'var(--color-primary)' : 'var(--color-border)',
+                  fill: i < rating ? 'var(--color-primary)' : 'transparent'
+                }}
               />
             ))}
-            <span className="text-sm text-gray-500 ml-1">({reviewCount})</span>
+            <span className="text-sm ml-1" style={{ color: 'var(--color-text-muted)' }}>({reviewCount})</span>
           </div>
         )}
 
         {/* Product Name */}
-        <h3 className="mb-3 text-gray-900 group-hover:text-[#D4AF37] transition-colors duration-300 line-clamp-2 leading-snug">
+        <h3 
+          className="mb-3 transition-colors duration-300 line-clamp-2 leading-snug group"
+          style={{ color: 'var(--color-text)' }}
+          onMouseEnter={(e) => e.currentTarget.style.color = 'var(--color-primary)'}
+          onMouseLeave={(e) => e.currentTarget.style.color = 'var(--color-text)'}
+        >
           {name}
         </h3>
 
         {/* Price */}
         <div className="flex items-center gap-3">
-          <span className="text-2xl text-[#D4AF37]">
+          <span className="text-2xl" style={{ color: 'var(--color-primary)' }}>
             IQD {price.toLocaleString()}
           </span>
           {originalPrice && (
-            <span className="text-sm text-gray-400 line-through decoration-2">
+            <span className="text-sm line-through decoration-2" style={{ color: 'var(--color-text-muted)' }}>
               IQD {originalPrice.toLocaleString()}
             </span>
           )}

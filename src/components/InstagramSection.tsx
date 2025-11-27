@@ -1,15 +1,16 @@
 import { motion } from 'motion/react';
 import { Instagram } from 'lucide-react';
 import { ImageWithFallback } from './figma/ImageWithFallback';
+import { productImages } from '../config/images';
 
 export function InstagramSection() {
   const instagramPosts = [
-    'https://images.unsplash.com/photo-1648691176294-5f92f05654af?w=400',
-    'https://images.unsplash.com/photo-1707143017681-777ab2ac79a4?w=400',
-    'https://images.unsplash.com/photo-1753928578920-c3e936415a21?w=400',
-    'https://images.unsplash.com/photo-1560306580-9e204fe45f3e?w=400',
-    'https://images.unsplash.com/photo-1659629150656-b6f87bd86954?w=400',
-    'https://images.unsplash.com/photo-1609823782420-098cc593b516?w=400',
+    productImages.stroller1,
+    productImages.toys1,
+    productImages.toys2,
+    productImages.crib1,
+    productImages.toys3,
+    productImages.walker1,
   ];
 
   return (

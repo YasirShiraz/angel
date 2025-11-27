@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ProductCard } from '../components/ProductCard';
 import { Filter, X, ChevronDown, Grid, List, Star, Package, Check, Sparkles } from 'lucide-react';
+import { shopProductImages } from '../config/images';
 
 export function ShopPage() {
   const [filterOpen, setFilterOpen] = useState(false);
@@ -15,20 +16,7 @@ export function ShopPage() {
     availability: 'all',
   });
 
-  const babyProductImages = [
-    'https://images.unsplash.com/photo-1648691176294-5f92f05654af?w=500',
-    'https://images.unsplash.com/photo-1586720716768-94bc6494c2a9?w=500',
-    'https://images.unsplash.com/photo-1560306580-9e204fe45f3e?w=500',
-    'https://images.unsplash.com/photo-1659629150656-b6f87bd86954?w=500',
-    'https://images.unsplash.com/photo-1685358332341-f1e6d357dfa7?w=500',
-    'https://images.unsplash.com/photo-1633104319071-4fa6fa12a613?w=500',
-    'https://images.unsplash.com/photo-1638366834146-4222376925c6?w=500',
-    'https://images.unsplash.com/photo-1586954151244-599b59bc6e97?w=500',
-    'https://images.unsplash.com/photo-1631541910119-2a6e3049d1b4?w=500',
-    'https://images.unsplash.com/photo-1593296123312-d6555e88dc75?w=500',
-    'https://images.unsplash.com/photo-1753928578920-c3e936415a21?w=500',
-    'https://images.unsplash.com/photo-1609823782420-098cc593b516?w=500',
-  ];
+  const babyProductImages = shopProductImages;
 
   const productNames = [
     'Premium Baby Stroller',
@@ -140,8 +128,8 @@ export function ShopPage() {
       <div className="absolute bottom-40 left-20 w-80 h-80 bg-amber-200/10 rounded-full blur-3xl pointer-events-none"></div>
       
       {/* Premium Header */}
-      <div className="relative bg-white/80 backdrop-blur-sm border-b border-gray-100/50">
-        <div className="max-w-[1600px] mx-auto px-6 py-12">
+      <div className="relative backdrop-blur-sm border-b" style={{ backgroundColor: 'var(--card-bg)', borderColor: 'var(--border-color)', opacity: 0.95 }}>
+        <div className="max-w-[1600px] mx-auto px-3 sm:px-4 md:px-6 py-6 sm:py-8 md:py-10 lg:py-12 w-full">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -161,25 +149,26 @@ export function ShopPage() {
         </div>
       </div>
 
-      <div className="relative max-w-[1600px] mx-auto px-6 py-12">
-        <div className="flex gap-10">
+      <div className="relative max-w-[1600px] mx-auto px-3 sm:px-4 md:px-6 py-6 sm:py-8 md:py-10 lg:py-12 w-full">
+        <div className="flex flex-col lg:flex-row gap-6 lg:gap-10">
           {/* 🎨 LUXURY SIDEBAR FILTERS */}
           <motion.aside
             initial={{ opacity: 0, x: -30 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            className="hidden lg:block w-80 flex-shrink-0"
+            className="hidden lg:block w-full lg:w-80 flex-shrink-0"
           >
-            <div className="sticky top-24 space-y-8">
+            <div className="sticky top-24 space-y-6 sm:space-y-8">
               {/* ✨ CATEGORIES SECTION */}
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.1 }}
-                className="bg-white/95 backdrop-blur-sm rounded-2xl p-8 shadow-[0_8px_30px_rgb(0,0,0,0.06)] border border-gray-100/80"
+                className="backdrop-blur-sm rounded-2xl p-4 sm:p-6 md:p-8 border"
+                style={{ backgroundColor: 'var(--card-bg)', borderColor: 'var(--border-color)', boxShadow: 'var(--shadow-md)' }}
               >
                 <div className="mb-6">
-                  <h3 className="text-xl mb-2 text-gray-900">Categories</h3>
+                  <h3 className="text-xl mb-2" style={{ color: 'var(--text-primary)' }}>Categories</h3>
                   <div className="h-1 w-12 bg-gradient-to-r from-[#D4AF37] to-[#D4AF37]/30 rounded-full"></div>
                 </div>
                 
@@ -213,7 +202,7 @@ export function ShopPage() {
                         </div>
                       </div>
                       
-                      <span className="text-sm text-gray-700 group-hover:text-[#D4AF37] transition-colors duration-300 flex-1">
+                      <span className="text-sm group-hover:text-[#D4AF37] transition-colors duration-300 flex-1" style={{ color: 'var(--text-secondary)' }}>
                         {category}
                       </span>
                       
@@ -230,10 +219,11 @@ export function ShopPage() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.2 }}
-                className="bg-white/95 backdrop-blur-sm rounded-2xl p-8 shadow-[0_8px_30px_rgb(0,0,0,0.06)] border border-gray-100/80"
+                className="backdrop-blur-sm rounded-2xl p-8 border"
+                style={{ backgroundColor: 'var(--card-bg)', borderColor: 'var(--border-color)', boxShadow: 'var(--shadow-md)' }}
               >
                 <div className="mb-6">
-                  <h3 className="text-xl mb-2 text-gray-900">Price Range</h3>
+                  <h3 className="text-xl mb-2" style={{ color: 'var(--text-primary)' }}>Price Range</h3>
                   <div className="h-1 w-12 bg-gradient-to-r from-[#D4AF37] to-[#D4AF37]/30 rounded-full"></div>
                 </div>
                 
@@ -280,7 +270,7 @@ export function ShopPage() {
                   <div className="flex items-center justify-between gap-3">
                     <div className="flex-1 px-4 py-2.5 rounded-xl bg-gray-50 border border-gray-200">
                       <p className="text-xs text-gray-500 mb-0.5">Min</p>
-                      <p className="text-sm text-gray-900">IQD 0</p>
+                      <p className="text-sm" style={{ color: 'var(--text-primary)' }}>IQD 0</p>
                     </div>
                     
                     <div className="h-px w-3 bg-gray-300"></div>
@@ -300,10 +290,11 @@ export function ShopPage() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.3 }}
-                className="bg-white/95 backdrop-blur-sm rounded-2xl p-8 shadow-[0_8px_30px_rgb(0,0,0,0.06)] border border-gray-100/80"
+                className="backdrop-blur-sm rounded-2xl p-8 border"
+                style={{ backgroundColor: 'var(--card-bg)', borderColor: 'var(--border-color)', boxShadow: 'var(--shadow-md)' }}
               >
                 <div className="mb-6">
-                  <h3 className="text-xl mb-2 text-gray-900">Rating</h3>
+                  <h3 className="text-xl mb-2" style={{ color: 'var(--text-primary)' }}>Rating</h3>
                   <div className="h-1 w-12 bg-gradient-to-r from-[#D4AF37] to-[#D4AF37]/30 rounded-full"></div>
                 </div>
                 
@@ -353,10 +344,11 @@ export function ShopPage() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.4 }}
-                className="bg-white/95 backdrop-blur-sm rounded-2xl p-8 shadow-[0_8px_30px_rgb(0,0,0,0.06)] border border-gray-100/80"
+                className="backdrop-blur-sm rounded-2xl p-8 border"
+                style={{ backgroundColor: 'var(--card-bg)', borderColor: 'var(--border-color)', boxShadow: 'var(--shadow-md)' }}
               >
                 <div className="mb-6">
-                  <h3 className="text-xl mb-2 text-gray-900">Availability</h3>
+                  <h3 className="text-xl mb-2" style={{ color: 'var(--text-primary)' }}>Availability</h3>
                   <div className="h-1 w-12 bg-gradient-to-r from-[#D4AF37] to-[#D4AF37]/30 rounded-full"></div>
                 </div>
                 
@@ -433,9 +425,9 @@ export function ShopPage() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
-              className="bg-white rounded-2xl p-6 shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-gray-100/50 mb-8"
+              className="bg-white rounded-2xl p-4 sm:p-6 shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-gray-100/50 mb-6 sm:mb-8"
             >
-              <div className="flex items-center justify-between flex-wrap gap-4">
+              <div className="flex items-center justify-between flex-wrap gap-3 sm:gap-4">
                 <div className="flex items-center gap-4">
                   {/* Mobile Filter Button */}
                   <button
@@ -618,7 +610,8 @@ export function ShopPage() {
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.5 }}
-                className="bg-white/95 backdrop-blur-sm rounded-3xl p-16 shadow-[0_8px_30px_rgb(0,0,0,0.08)] border border-gray-100/80 text-center relative overflow-hidden"
+                className="backdrop-blur-sm rounded-3xl p-16 border text-center relative overflow-hidden"
+                style={{ backgroundColor: 'var(--card-bg)', borderColor: 'var(--border-color)', boxShadow: 'var(--shadow-lg)' }}
               >
                 {/* Decorative elements */}
                 <div className="absolute top-10 left-10 w-20 h-20 bg-[#D4AF37]/5 rounded-full blur-2xl"></div>
@@ -638,7 +631,7 @@ export function ShopPage() {
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.3 }}
-                    className="text-3xl mb-3 text-gray-800"
+                    className="text-3xl mb-3" style={{ color: 'var(--text-primary)' }}
                   >
                     No Products Found
                   </motion.h3>
@@ -673,8 +666,8 @@ export function ShopPage() {
                 layout
                 className={
                   viewMode === 'grid'
-                    ? 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8'
-                    : 'space-y-6'
+                    ? 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 md:gap-8'
+                    : 'space-y-4 sm:space-y-6'
                 }
               >
                 <AnimatePresence mode="popLayout">
@@ -767,7 +760,7 @@ export function ShopPage() {
                 {/* Header */}
                 <div className="flex items-center justify-between mb-8 pb-6 border-b border-gray-200">
                   <div>
-                    <h3 className="text-2xl text-gray-900">Filters</h3>
+                    <h3 className="text-2xl" style={{ color: 'var(--text-primary)' }}>Filters</h3>
                     <p className="text-sm text-gray-500 mt-1">Refine your search</p>
                   </div>
                   <button
@@ -783,7 +776,7 @@ export function ShopPage() {
                   {/* Categories */}
                   <div>
                     <div className="mb-4">
-                      <h4 className="text-lg mb-1 text-gray-900">Categories</h4>
+                      <h4 className="text-lg mb-1" style={{ color: 'var(--text-primary)' }}>Categories</h4>
                       <div className="h-0.5 w-10 bg-[#D4AF37] rounded-full"></div>
                     </div>
                     <div className="space-y-2">
@@ -819,7 +812,7 @@ export function ShopPage() {
                   {/* Price */}
                   <div>
                     <div className="mb-4">
-                      <h4 className="text-lg mb-1 text-gray-900">Price Range</h4>
+                      <h4 className="text-lg mb-1" style={{ color: 'var(--text-primary)' }}>Price Range</h4>
                       <div className="h-0.5 w-10 bg-[#D4AF37] rounded-full"></div>
                     </div>
                     <input

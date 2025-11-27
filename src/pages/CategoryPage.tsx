@@ -2,18 +2,19 @@ import { motion } from 'motion/react';
 import { useState } from 'react';
 import { ProductCard } from '../components/ProductCard';
 import { ImageWithFallback } from '../components/figma/ImageWithFallback';
+import { featuredProductImages, productImages } from '../config/images';
 
 export function CategoryPage() {
   const [selectedCategory, setSelectedCategory] = useState('All Products');
   const babyProductImages = [
-    'https://images.unsplash.com/photo-1648691176294-5f92f05654af?w=500', // stroller
-    'https://images.unsplash.com/photo-1586720716768-94bc6494c2a9?w=500', // walker
-    'https://images.unsplash.com/photo-1560306580-9e204fe45f3e?w=500', // crib
-    'https://images.unsplash.com/photo-1659629150656-b6f87bd86954?w=500', // toys
-    'https://images.unsplash.com/photo-1685358332341-f1e6d357dfa7?w=500', // care products
-    'https://images.unsplash.com/photo-1633104319071-4fa6fa12a613?w=500', // playroom
-    'https://images.unsplash.com/photo-1638366834146-4222376925c6?w=500', // clothing
-    'https://images.unsplash.com/photo-1586954151244-599b59bc6e97?w=500', // accessories
+    productImages.stroller1, // stroller
+    productImages.walker1, // walker
+    productImages.crib1, // crib
+    productImages.toys1, // toys
+    productImages.care1, // care products
+    productImages.toys2, // playroom
+    productImages.clothing1, // clothing
+    productImages.accessories1, // accessories
   ];
 
   const productNames = [
@@ -58,27 +59,27 @@ export function CategoryPage() {
   return (
     <div className="min-h-screen bg-white">
       {/* Category Hero */}
-      <section className="relative h-[400px] overflow-hidden">
+      <section className="relative min-h-[300px] sm:min-h-[350px] md:min-h-[400px] overflow-hidden">
         <div className="absolute inset-0">
           <ImageWithFallback
-            src="https://images.unsplash.com/photo-1605125207352-e8512d068ed7?w=1200"
+            src={productImages.hero2}
             alt="Baby Products Collection"
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-black/70 to-black/30"></div>
         </div>
 
-        <div className="relative max-w-7xl mx-auto px-4 h-full flex items-center">
+        <div className="relative max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8 h-full flex items-center py-10 sm:py-12 md:py-16">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             className="max-w-2xl text-white"
           >
-            <div className="inline-block px-4 py-2 bg-[#D4AF37] rounded-full text-sm mb-4">
+            <div className="inline-block px-3 sm:px-4 py-1.5 sm:py-2 bg-[#D4AF37] rounded-full text-xs sm:text-sm mb-3 sm:mb-4">
               {allProducts.length} Products
             </div>
-            <h1 className="mb-4 text-white">Baby Products</h1>
-            <p className="text-xl text-gray-200">
+            <h1 className="mb-3 sm:mb-4 text-white text-2xl sm:text-3xl md:text-4xl lg:text-5xl">Baby Products</h1>
+            <p className="text-base sm:text-lg md:text-xl text-gray-200">
               Premium quality baby essentials for your little angel. From strollers to clothing,
               we have everything you need.
             </p>
@@ -88,14 +89,14 @@ export function CategoryPage() {
 
       {/* Subcategories */}
       <section className="border-b bg-white sticky top-16 z-40 shadow-sm">
-        <div className="max-w-7xl mx-auto px-4 py-4">
-          <div className="flex gap-4 overflow-x-auto">
+        <div className="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 py-3 sm:py-4">
+          <div className="flex gap-2 sm:gap-3 md:gap-4 overflow-x-auto">
             {['All Products', 'Strollers', 'Car Seats', 'Feeding', 'Clothing', 'Bath & Care'].map(
               (sub) => (
                 <button
                   key={sub}
                   onClick={() => setSelectedCategory(sub)}
-                  className={`px-6 py-2 rounded-full whitespace-nowrap transition-colors ${
+                  className={`px-4 sm:px-5 md:px-6 py-1.5 sm:py-2 rounded-full whitespace-nowrap transition-colors text-sm sm:text-base ${
                     selectedCategory === sub
                       ? 'angel-gold-gradient text-white'
                       : 'bg-gray-100 hover:bg-gray-200'
@@ -110,8 +111,8 @@ export function CategoryPage() {
       </section>
 
       {/* Products */}
-      <section className="py-12">
-        <div className="max-w-7xl mx-auto px-4">
+      <section className="py-8 sm:py-10 md:py-12">
+        <div className="max-w-7xl mx-auto px-3 sm:px-4 md:px-6">
           {/* Results Counter */}
           <motion.div 
             key={selectedCategory}
@@ -153,7 +154,7 @@ export function CategoryPage() {
             </motion.div>
           ) : (
             <>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 md:gap-6">
                 {products.map((product, index) => (
                   <motion.div
                     key={`${selectedCategory}-${product.id}`}
@@ -178,8 +179,8 @@ export function CategoryPage() {
       </section>
 
       {/* Category Info */}
-      <section className="py-20 bg-gray-50">
-        <div className="max-w-7xl mx-auto px-4">
+      <section className="py-12 sm:py-16 md:py-20 bg-gray-50">
+        <div className="max-w-7xl mx-auto px-3 sm:px-4 md:px-6">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}

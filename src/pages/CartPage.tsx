@@ -2,6 +2,7 @@ import { motion } from 'motion/react';
 import { Trash2, Plus, Minus, ShoppingBag, ArrowRight } from 'lucide-react';
 import { useState } from 'react';
 import { ImageWithFallback } from '../components/figma/ImageWithFallback';
+import { productImages } from '../config/images';
 
 export function CartPage() {
   const [cartItems, setCartItems] = useState([
@@ -10,21 +11,21 @@ export function CartPage() {
       name: 'Premium Baby Stroller - Luxury Edition',
       price: 245000,
       quantity: 1,
-      image: 'https://images.unsplash.com/photo-1609900179719-3cce93036645?w=300',
+      image: productImages.stroller1,
     },
     {
       id: '2',
       name: 'Wooden Educational Toy Set',
       price: 89500,
       quantity: 2,
-      image: 'https://images.unsplash.com/photo-1758687126192-98f54f4b747f?w=300',
+      image: productImages.toys1,
     },
     {
       id: '3',
       name: 'Designer Baby Clothing Collection',
       price: 67900,
       quantity: 1,
-      image: 'https://images.unsplash.com/photo-1739047596014-d921ce553f1c?w=300',
+      image: productImages.clothing1,
     },
   ]);
 
@@ -51,17 +52,17 @@ export function CartPage() {
 
   if (cartItems.length === 0) {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+      <div className="min-h-screen flex items-center justify-center" style={{ backgroundColor: 'var(--background)' }}>
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           className="text-center"
         >
-          <div className="w-32 h-32 mx-auto mb-6 bg-gray-200 rounded-full flex items-center justify-center">
-            <ShoppingBag className="w-16 h-16 text-gray-400" />
+          <div className="w-32 h-32 mx-auto mb-6 rounded-full flex items-center justify-center" style={{ backgroundColor: 'var(--card-bg)' }}>
+            <ShoppingBag className="w-16 h-16" style={{ color: 'var(--text-muted)' }} />
           </div>
-          <h2 className="mb-4">Your Cart is Empty</h2>
-          <p className="text-gray-600 mb-8">Start shopping to add items to your cart</p>
+          <h2 className="mb-4" style={{ color: 'var(--text-primary)' }}>Your Cart is Empty</h2>
+          <p className="mb-8" style={{ color: 'var(--text-secondary)' }}>Start shopping to add items to your cart</p>
           <a
             href="#/shop"
             className="inline-flex items-center gap-2 px-8 py-4 angel-gold-gradient text-white rounded-xl hover:opacity-90 transition-opacity"
@@ -75,21 +76,21 @@ export function CartPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen" style={{ backgroundColor: 'var(--background)' }}>
       {/* Header */}
-      <div className="bg-white border-b">
-        <div className="max-w-7xl mx-auto px-4 py-8">
+      <div className="border-b" style={{ backgroundColor: 'var(--card-bg)', borderColor: 'var(--border-color)' }}>
+        <div className="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 py-4 sm:py-6 md:py-8">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
             <h1 className="mb-2">
               Shopping <span className="text-[#D4AF37]">Cart</span>
             </h1>
-            <p className="text-gray-600">{cartItems.length} items in your cart</p>
+            <p style={{ color: 'var(--text-secondary)' }}>{cartItems.length} items in your cart</p>
           </motion.div>
         </div>
       </div>
 
       <div className="max-w-7xl mx-auto px-4 py-8">
-        <div className="grid lg:grid-cols-3 gap-8">
+        <div className="grid lg:grid-cols-3 gap-4 sm:gap-6 md:gap-8">
           {/* Cart Items */}
           <div className="lg:col-span-2 space-y-4">
             {cartItems.map((item, index) => (
@@ -98,11 +99,12 @@ export function CartPage() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.1 }}
-                className="bg-white rounded-2xl p-6 angel-card-shadow"
+                className="rounded-2xl p-4 sm:p-6 angel-card-shadow"
+                style={{ backgroundColor: 'var(--card-bg)' }}
               >
                 <div className="flex gap-6">
                   {/* Image */}
-                  <div className="w-32 h-32 flex-shrink-0 rounded-xl overflow-hidden bg-gray-100">
+                  <div className="w-32 h-32 flex-shrink-0 rounded-xl overflow-hidden" style={{ backgroundColor: 'var(--card-bg)' }}>
                     <ImageWithFallback
                       src={item.image}
                       alt={item.name}
@@ -121,17 +123,23 @@ export function CartPage() {
 
                     <div className="flex items-center justify-between">
                       {/* Quantity */}
-                      <div className="flex items-center border-2 border-gray-300 rounded-xl overflow-hidden">
+                      <div className="flex items-center border-2 rounded-xl overflow-hidden" style={{ borderColor: 'var(--border-color)' }}>
                         <button
                           onClick={() => updateQuantity(item.id, -1)}
-                          className="p-2 hover:bg-gray-100 transition-colors"
+                          className="p-2 transition-colors"
+                          style={{ backgroundColor: 'transparent' }}
+                          onMouseEnter={(e) => e.currentTarget.style.backgroundColor = 'var(--card-bg-hover)'}
+                          onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'transparent'}
                         >
                           <Minus className="w-4 h-4" />
                         </button>
-                        <span className="px-6">{item.quantity}</span>
+                        <span className="px-6" style={{ color: 'var(--text-primary)' }}>{item.quantity}</span>
                         <button
                           onClick={() => updateQuantity(item.id, 1)}
-                          className="p-2 hover:bg-gray-100 transition-colors"
+                          className="p-2 transition-colors"
+                          style={{ backgroundColor: 'transparent' }}
+                          onMouseEnter={(e) => e.currentTarget.style.backgroundColor = 'var(--card-bg-hover)'}
+                          onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'transparent'}
                         >
                           <Plus className="w-4 h-4" />
                         </button>
@@ -150,7 +158,7 @@ export function CartPage() {
 
                 {/* Subtotal */}
                 <div className="mt-4 pt-4 border-t flex justify-between items-center">
-                  <span className="text-gray-600">Subtotal</span>
+                  <span style={{ color: 'var(--text-secondary)' }}>Subtotal</span>
                   <span className="text-xl">
                     IQD {(item.price * item.quantity).toLocaleString()}
                   </span>
@@ -177,7 +185,8 @@ export function CartPage() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
-              className="bg-white rounded-2xl p-6 angel-card-shadow sticky top-24"
+              className="rounded-2xl p-6 angel-card-shadow sticky top-24"
+              style={{ backgroundColor: 'var(--card-bg)' }}
             >
               <h3 className="mb-6">Order Summary</h3>
 
@@ -190,9 +199,10 @@ export function CartPage() {
                     value={promoCode}
                     onChange={(e) => setPromoCode(e.target.value)}
                     placeholder="Enter code"
-                    className="flex-1 px-4 py-3 border-2 border-gray-300 rounded-xl focus:border-[#D4AF37] focus:outline-none"
+                    className="flex-1 px-4 py-3 border-2 rounded-xl focus:border-[#D4AF37] focus:outline-none"
+                    style={{ backgroundColor: 'var(--input-bg)', borderColor: 'var(--input-border)', color: 'var(--text-primary)' }}
                   />
-                  <button className="px-6 py-3 bg-black text-white rounded-xl hover:bg-gray-900 transition-colors">
+                  <button className="px-6 py-3 rounded-xl transition-colors" style={{ backgroundColor: 'var(--text-primary)', color: 'var(--text-inverse)' }} onMouseEnter={(e) => e.currentTarget.style.opacity = '0.9'} onMouseLeave={(e) => e.currentTarget.style.opacity = '1'}>
                     Apply
                   </button>
                 </div>
@@ -200,11 +210,11 @@ export function CartPage() {
 
               {/* Summary */}
               <div className="space-y-4 mb-6 pb-6 border-b">
-                <div className="flex justify-between text-gray-600">
+                <div className="flex justify-between" style={{ color: 'var(--text-secondary)' }}>
                   <span>Subtotal</span>
                   <span>IQD {subtotal.toLocaleString()}</span>
                 </div>
-                <div className="flex justify-between text-gray-600">
+                <div className="flex justify-between" style={{ color: 'var(--text-secondary)' }}>
                   <span>Shipping</span>
                   <span className={shipping === 0 ? 'text-green-600' : ''}>
                     {shipping === 0 ? 'Free' : `IQD ${shipping.toLocaleString()}`}
@@ -244,7 +254,7 @@ export function CartPage() {
               </a>
 
               {/* Security Badge */}
-              <div className="text-center text-sm text-gray-600">
+              <div className="text-center text-sm" style={{ color: 'var(--text-secondary)' }}>
                 <p className="flex items-center justify-center gap-2">
                   <svg className="w-5 h-5 text-green-600" fill="currentColor" viewBox="0 0 20 20">
                     <path
